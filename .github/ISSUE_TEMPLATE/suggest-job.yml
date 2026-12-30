@@ -1,0 +1,84 @@
+name: Suggest a job to be done
+description: Tell us about a job you want APIs.io to get done for you.
+title: "Job suggestion: "
+labels: ["job-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every page under [Jobs to be Done](https://apis.io/jobs-to-be-done/) is one job the APIs.io catalog can answer. Tell us about one it can't answer yet. The "About you" questions match your [APIs.io profile](https://apis.io/account/profile/), so we can see who is asking and why.
+  - type: input
+    id: job
+    attributes:
+      label: The job
+      description: Start with a verb, e.g. "Find payment APIs that support refunds in Brazil".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you need it
+      description: What are you trying to decide or build? What do you do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What you would type in
+      description: The inputs you would give it, e.g. a capability, a list of providers, a country.
+  - type: textarea
+    id: answer
+    attributes:
+      label: What a good answer looks like
+      description: The table, comparison or summary you would expect to get back.
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often would you run it?
+      options:
+        - Once
+        - Every month
+        - Every week
+        - Every day
+        - Many times a day (from an agent or pipeline)
+  - type: dropdown
+    id: pay
+    attributes:
+      label: Would you pay a few cents per run for it?
+      options:
+        - "Yes"
+        - Maybe
+        - "No, it should be free"
+  - type: input
+    id: page
+    attributes:
+      label: Page you were on
+  - type: dropdown
+    id: roles
+    attributes:
+      label: "About you: what do you do with APIs?"
+      multiple: true
+      options:
+        - provider (I produce APIs)
+        - consumer (I use APIs)
+        - operator (I run agents)
+  - type: dropdown
+    id: personas
+    attributes:
+      label: "About you: which role best describes you?"
+      multiple: true
+      options:
+        - developer
+        - architect
+        - agent builder
+        - product
+        - executive
+        - analyst
+        - investor
+        - security
+        - partner
+  - type: input
+    id: account
+    attributes:
+      label: APIs.io account
+      description: The account you were signed in with.
